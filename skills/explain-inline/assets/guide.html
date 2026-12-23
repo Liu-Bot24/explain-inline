@@ -1,0 +1,25 @@
+<div id="guide-__KEY__" class="local-ui-guide" lang="zh-CN">
+<style>
+#guide-__KEY__{container-type:inline-size}
+#guide-__KEY__ .guide-stack{display:grid;margin-top:10px}
+#guide-__KEY__ .guide-view{grid-area:1/1;min-width:0}
+#guide-__KEY__ .guide-view[aria-hidden=true]{visibility:hidden;pointer-events:none}
+#guide-__KEY__ .guide-frames{display:flex;justify-content:center;gap:16px;align-items:start;flex-wrap:wrap}
+#guide-__KEY__ figure{margin:0;min-width:0;flex:var(--share) 1 0;max-width:min(100%,var(--cap))}
+#guide-__KEY__ figcaption{font-weight:500;line-height:1.5;margin-bottom:9px;overflow-wrap:anywhere}
+#guide-__KEY__ .guide-shot{position:relative;isolation:isolate}
+#guide-__KEY__ img{width:100%;display:block;height:auto}
+#guide-__KEY__ .guide-mark{position:absolute;pointer-events:none;box-sizing:border-box;border-radius:7px;box-shadow:inset 0 0 0 2.5px var(--red,crimson),0 0 0 1px var(--background,Canvas)}
+@supports (color:color-mix(in srgb,red,orange)){
+ #guide-__KEY__ .guide-mark{box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--red,crimson) 72%,var(--orange,darkorange)),0 0 0 1px var(--background,Canvas)}
+}
+#guide-__KEY__ .guide-phone{display:none}
+@container(max-width:640px){
+ #guide-__KEY__ .guide-frames{flex-direction:column;align-items:center}
+ #guide-__KEY__ figure{flex:none;width:100%}
+ #guide-__KEY__ .guide-wide{display:none}
+ #guide-__KEY__ .guide-phone{display:block;max-width:380px}
+}
+</style>
+__FRAMES__
+</div>

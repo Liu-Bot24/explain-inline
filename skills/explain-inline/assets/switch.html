@@ -1,0 +1,27 @@
+<script>
+(() => {
+  const root = document.getElementById("guide-__KEY__")
+  const controls = root.querySelector("[data-start]")
+  const buttons = [...controls.querySelectorAll("button")]
+  const views = [...root.querySelectorAll(".guide-view")]
+  function select(index) {
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)))
+    views.forEach((v, i) => v.setAttribute("aria-hidden", String(i !== index)))
+  }
+  function restore(state) {
+    const choice = state?.modelContent?.view
+    const index = buttons.findIndex(b => b.textContent === choice)
+    select(index < 0 ? Number(controls.dataset.start) : index)
+  }
+  buttons.forEach((b, i) => b.addEventListener("click", () => {
+    select(i)
+    window.openai?.setWidgetState?.({
+      modelContent: {view: b.textContent}, privateContent: null
+    })?.catch(() => {})
+  }))
+  restore(window.openai?.widgetState)
+  window.addEventListener("openai:set_globals", ({detail}) => {
+    if (detail?.globals && 'widgetState' in detail.globals) restore(detail.globals.widgetState)
+  })
+})()
+</script>

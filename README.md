@@ -160,3 +160,7 @@ python -B "$HOME/.agents/skills/explain-inline/scripts/check_visual.py" settings
 ## 许可证
 
 [MIT](LICENSE) · 1.0.0
+
+## 友情链接
+
+- [LINUX DO](https://linux.do/) — 新的理想型社区
